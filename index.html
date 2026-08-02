@@ -278,7 +278,7 @@
     <div>No words match your filters — try clearing the search or picking a different category.</div>
   </div>
 
-  <div class="section-title"><h2>Notes &amp; Tips</h2><div class="line"></div></div>
+  <div class="section-title"><h2 id="tipsSectionTitle">Notes &amp; Tips</h2><div class="line"></div></div>
   <div class="tips-grid" id="tipsGrid"></div>
 </main>
 
@@ -391,7 +391,7 @@ function buildLevelNav(){
       <div class="lv-bar"><div class="lv-bar-fill" style="width:${pct}%"></div></div>
       <div class="lv-count">${c.learnedCount}/${c.included} learned · target ~${meta.target_total.toLocaleString()} words</div>
     `;
-    div.addEventListener('click', () => { state.level = level; state.category='all'; buildLevelNav(); buildCategoryRow(); render(); });
+    div.addEventListener('click', () => { state.level = level; state.category='all'; buildLevelNav(); buildCategoryRow(); buildTips(); render(); });
     nav.appendChild(div);
   });
   updateOverallProgress();
@@ -424,8 +424,14 @@ function buildCategoryRow(){
 
 function buildTips(){
   const grid = document.getElementById('tipsGrid');
+  const titleEl = document.getElementById('tipsSectionTitle');
   grid.innerHTML = '';
-  DATA.tips.forEach(tip => {
+  if(titleEl){
+    const meta = DATA.meta.levels[state.level];
+    titleEl.textContent = `Notes & Tips — ${state.level} (${meta.label})`;
+  }
+  const relevant = DATA.tips.filter(t => t.level === state.level || t.level === 'general');
+  relevant.forEach(tip => {
     const div = document.createElement('div');
     div.className = 'tip-card';
     div.innerHTML = `<h3>${tip.title}</h3><p>${tip.body}</p>`;
