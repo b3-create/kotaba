@@ -167,6 +167,13 @@
   }
   .empty-state .em-mark{ font-family:'Shippori Mincho',serif; font-size:40px; color:var(--ai-2); opacity:.4; margin-bottom:10px;}
 
+  .pagination-wrap{
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    margin:28px 0 8px;
+  }
+  .pagination-count{ font-size:12.5px; color:var(--ink-soft); font-family:'JetBrains Mono',monospace; }
+  .load-more-btn{ padding:12px 28px; }
+
   /* ---------- Modal ---------- */
   .overlay{
     position:fixed; inset:0; background:rgba(34,32,27,.45); backdrop-filter:blur(3px);
@@ -228,8 +235,48 @@
   footer .fmark{ font-family:'Shippori Mincho',serif; color:var(--ai-2); font-size:15px; margin-bottom:6px; }
 
   @media (max-width:640px){
-    .top-inner{ flex-direction:column; align-items:flex-start; gap:12px; }
-    .progress-pill{ align-self:stretch; justify-content:center; }
+    .top-inner{ padding:14px 16px; gap:10px; }
+    .brand-mark{ width:38px; height:38px; font-size:18px; }
+    .brand h1{ font-size:19px; }
+    .brand p{ font-size:11.5px; }
+    .progress-pill{ font-size:12px; padding:6px 12px; }
+
+    /* keep only the brand bar sticky on mobile so filters/tabs don't eat the screen */
+    header.top{ position:static; }
+    .top-inner{ position:sticky; top:0; z-index:41; background:rgba(250,247,240,.94); backdrop-filter:blur(10px); }
+
+    .level-nav{ padding:0 16px 14px; gap:8px; }
+    .level-tab{ min-width:100%; padding:12px 14px; }
+    .level-tab .lv-focus{ display:none; }
+    .level-tab .lv-name{ font-size:17px; }
+
+    .controls{ padding:0 16px 12px; }
+    .search-box input, select.status-filter{ font-size:16px; } /* prevents iOS auto-zoom on focus */
+    .status-filter{ width:100%; }
+
+    .chip-row{
+      flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; margin:0 -16px; padding-left:16px; padding-right:16px;
+      -webkit-overflow-scrolling:touch; scrollbar-width:none;
+    }
+    .chip-row::-webkit-scrollbar{ display:none; }
+    .chip{ flex-shrink:0; }
+
+    main{ padding:8px 16px 50px; }
+    .grid{ grid-template-columns:repeat(auto-fill,minmax(148px,1fr)); gap:10px; }
+    .card{ padding:14px 12px 12px; min-height:150px; }
+    .card .kanji{ font-size:22px; }
+    .card .english{ font-size:13px; }
+    .icon-btn{ width:36px; height:36px; }
+
+    .overlay{ padding:0; align-items:flex-end; }
+    .modal{ max-width:100%; border-radius:20px 20px 0 0; padding:28px 22px 24px; max-height:88vh; overflow-y:auto; }
+    .modal .m-kanji{ font-size:38px; }
+
+    .section-title{ margin:32px 0 14px; }
+    .section-title h2{ font-size:19px; }
+  }
+  @media (max-width:380px){
+    .grid{ grid-template-columns:1fr 1fr; }
   }
   @media (prefers-reduced-motion: reduce){
     *{ transition:none !important; }
@@ -273,6 +320,7 @@
 
 <main>
   <div class="grid" id="wordGrid"></div>
+  <div class="pagination-wrap" id="paginationWrap"></div>
   <div class="empty-state" id="emptyState" style="display:none;">
     <div class="em-mark">見つかりません</div>
     <div>No words match your filters — try clearing the search or picking a different category.</div>
@@ -316,11 +364,13 @@
 <script>
 let DATA = null;
 let words = [];
+const PAGE_SIZE = 60;
 let state = {
   level: 'N5',
   category: 'all',
   status: 'all',
-  search: ''
+  search: '',
+  itemsShown: PAGE_SIZE
 };
 let learned = new Set(JSON.parse(localStorage.getItem('kotoba_learned') || '[]'));
 
@@ -391,7 +441,7 @@ function buildLevelNav(){
       <div class="lv-bar"><div class="lv-bar-fill" style="width:${pct}%"></div></div>
       <div class="lv-count">${c.learnedCount}/${c.included} learned · target ~${meta.target_total.toLocaleString()} words</div>
     `;
-    div.addEventListener('click', () => { state.level = level; state.category='all'; buildLevelNav(); buildCategoryRow(); buildTips(); render(); });
+    div.addEventListener('click', () => { state.level = level; state.category='all'; resetPagination(); buildLevelNav(); buildCategoryRow(); buildTips(); render(); });
     nav.appendChild(div);
   });
   updateOverallProgress();
@@ -409,7 +459,7 @@ function buildCategoryRow(){
   const allChip = document.createElement('button');
   allChip.className = 'chip' + (state.category === 'all' ? ' active' : '');
   allChip.textContent = 'All categories';
-  allChip.addEventListener('click', () => { state.category = 'all'; buildCategoryRow(); render(); });
+  allChip.addEventListener('click', () => { state.category = 'all'; resetPagination(); buildCategoryRow(); render(); });
   row.appendChild(allChip);
 
   const catsInLevel = [...new Set(words.filter(w => w.level === state.level).map(w => w.category))];
@@ -417,7 +467,7 @@ function buildCategoryRow(){
     const chip = document.createElement('button');
     chip.className = 'chip' + (state.category === cat.id ? ' active' : '');
     chip.textContent = `${cat.icon} ${cat.name}`;
-    chip.addEventListener('click', () => { state.category = cat.id; buildCategoryRow(); render(); });
+    chip.addEventListener('click', () => { state.category = cat.id; resetPagination(); buildCategoryRow(); render(); });
     row.appendChild(chip);
   });
 }
@@ -440,8 +490,8 @@ function buildTips(){
 }
 
 function bindControls(){
-  document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value.toLowerCase(); render(); });
-  document.getElementById('statusFilter').addEventListener('change', e => { state.status = e.target.value; render(); });
+  document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value.toLowerCase(); resetPagination(); render(); });
+  document.getElementById('statusFilter').addEventListener('change', e => { state.status = e.target.value; resetPagination(); render(); });
   document.getElementById('closeModal').addEventListener('click', closeModal);
   document.getElementById('overlay').addEventListener('click', e => { if(e.target.id === 'overlay') closeModal(); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
@@ -463,10 +513,11 @@ function render(){
   const grid = document.getElementById('wordGrid');
   const empty = document.getElementById('emptyState');
   const filtered = words.filter(matchesFilters);
+  const visible = filtered.slice(0, state.itemsShown);
   grid.innerHTML = '';
   empty.style.display = filtered.length ? 'none' : 'block';
 
-  filtered.forEach(w => {
+  visible.forEach(w => {
     const cat = DATA.categories.find(c => c.id === w.category);
     const card = document.createElement('div');
     card.className = 'card';
@@ -499,6 +550,31 @@ function render(){
     card.addEventListener('click', () => openModal(w));
     grid.appendChild(card);
   });
+
+  renderPagination(filtered.length, visible.length);
+}
+
+function renderPagination(totalCount, shownCount){
+  const wrap = document.getElementById('paginationWrap');
+  wrap.innerHTML = '';
+  if(totalCount === 0) return;
+  const remaining = totalCount - shownCount;
+  wrap.innerHTML = `<div class="pagination-count">Showing ${shownCount} of ${totalCount}</div>`;
+  if(remaining > 0){
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-primary load-more-btn';
+    btn.textContent = `Load ${Math.min(PAGE_SIZE, remaining)} more`;
+    btn.addEventListener('click', () => {
+      state.itemsShown += PAGE_SIZE;
+      render();
+      btn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    wrap.appendChild(btn);
+  }
+}
+
+function resetPagination(){
+  state.itemsShown = PAGE_SIZE;
 }
 
 function toggleLearned(id){
