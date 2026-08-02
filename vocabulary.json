@@ -1,0 +1,1584 @@
+{
+  "meta": {
+    "app": "Kotoba — JLPT Vocabulary",
+    "version": "1.0",
+    "furigana_format": "Kanji is written with inline readings like 食[た]べる — the app converts these into ruby text automatically.",
+    "levels": {
+      "N5": {
+        "label": "Beginner",
+        "target_total": 800,
+        "focus": "Survival Japanese: greetings, numbers, time, basic verbs & adjectives"
+      },
+      "N4": {
+        "label": "Elementary",
+        "target_total": 1500,
+        "focus": "Everyday actions, descriptions, routine expressions"
+      },
+      "N3": {
+        "label": "Intermediate",
+        "target_total": 3750,
+        "focus": "Abstract concepts, news language, conversational nuance"
+      }
+    },
+    "expansion_note": "This file ships with a curated, verified starter set (not the full ~3,750 words) — see the 'How this app grows' tip inside the app for why, and the schema below for how to add more batches over time."
+  },
+  "categories": [
+    {
+      "id": "greetings",
+      "name": "Greetings & Set Phrases",
+      "icon": "🙏"
+    },
+    {
+      "id": "numbers",
+      "name": "Numbers",
+      "icon": "🔢"
+    },
+    {
+      "id": "time",
+      "name": "Time & Dates",
+      "icon": "🕐"
+    },
+    {
+      "id": "family",
+      "name": "Family & People",
+      "icon": "👪"
+    },
+    {
+      "id": "places",
+      "name": "Places",
+      "icon": "🏠"
+    },
+    {
+      "id": "food",
+      "name": "Food & Objects",
+      "icon": "🍚"
+    },
+    {
+      "id": "verbs",
+      "name": "Verbs",
+      "icon": "🏃"
+    },
+    {
+      "id": "adjectives",
+      "name": "Adjectives",
+      "icon": "🎨"
+    },
+    {
+      "id": "questions",
+      "name": "Question Words",
+      "icon": "❓"
+    },
+    {
+      "id": "abstract",
+      "name": "Abstract & Descriptive",
+      "icon": "💭"
+    },
+    {
+      "id": "society",
+      "name": "Society & Opinion",
+      "icon": "🗞️"
+    }
+  ],
+  "tips": [
+    {
+      "title": "How this app grows",
+      "body": "Writing and verifying ~3,750 words by hand in one go risks errors that actively teach you wrong readings — so this starter set is small on purpose but checked carefully. Add new batches to the 'words' array below following the same schema (id, level, category, kanji with inline furigana, romaji, english, pos, optional example). Group new batches by level so progress bars stay accurate."
+    },
+    {
+      "title": "Reading the furigana",
+      "body": "Small characters above kanji show how to pronounce them — this app writes readings inline as 食[た]べる and renders them as proper ruby text. Words with no kanji (like こんにちは) show only kana."
+    },
+    {
+      "title": "On politeness levels",
+      "body": "Japanese verbs and phrases shift form depending on formality. Dictionary-form verbs here (食べる, 行く) are the plain/casual form — you'll convert them to ます-form (食べます, 行きます) for polite speech, which N5 grammar covers separately from vocabulary."
+    },
+    {
+      "title": "Counters are their own skill",
+      "body": "Japanese numbers change depending on what you're counting — 一つ (hitotsu, one small object) versus 一人 (hitori, one person) versus 一本 (ippon, one long object). This app's number entries are the base readings; counters are worth a dedicated pass once these feel solid."
+    },
+    {
+      "title": "N3 is where meaning gets slippery",
+      "body": "N3 vocabulary leans abstract — words like 曖昧 (ambiguous) or 見解 (viewpoint) shift meaning with context and register. Reading real news headlines alongside this list will do more for you than memorization alone."
+    }
+  ],
+  "words": [
+    {
+      "id": "n5-001",
+      "level": "N5",
+      "category": "greetings",
+      "kanji": "こんにちは",
+      "kana": "こんにちは",
+      "romaji": "konnichiwa",
+      "english": "hello / good afternoon",
+      "pos": "expression",
+      "example": {
+        "jp": "こんにちは、元気[げんき]ですか。",
+        "romaji": "Konnichiwa, genki desu ka.",
+        "en": "Hello, how are you?"
+      }
+    },
+    {
+      "id": "n5-002",
+      "level": "N5",
+      "category": "greetings",
+      "kanji": "お早[はよ]うございます",
+      "kana": "おはようございます",
+      "romaji": "ohayou gozaimasu",
+      "english": "good morning (polite)",
+      "pos": "expression",
+      "example": null
+    },
+    {
+      "id": "n5-003",
+      "level": "N5",
+      "category": "greetings",
+      "kanji": "こんばんは",
+      "kana": "こんばんは",
+      "romaji": "konbanwa",
+      "english": "good evening",
+      "pos": "expression",
+      "example": null
+    },
+    {
+      "id": "n5-004",
+      "level": "N5",
+      "category": "greetings",
+      "kanji": "さようなら",
+      "kana": "さようなら",
+      "romaji": "sayounara",
+      "english": "goodbye",
+      "pos": "expression",
+      "example": null
+    },
+    {
+      "id": "n5-005",
+      "level": "N5",
+      "category": "greetings",
+      "kanji": "ありがとうございます",
+      "kana": "ありがとうございます",
+      "romaji": "arigatou gozaimasu",
+      "english": "thank you (polite)",
+      "pos": "expression",
+      "example": null
+    },
+    {
+      "id": "n5-006",
+      "level": "N5",
+      "category": "greetings",
+      "kanji": "すみません",
+      "kana": "すみません",
+      "romaji": "sumimasen",
+      "english": "excuse me / sorry",
+      "pos": "expression",
+      "example": {
+        "jp": "すみません、駅[えき]はどこですか。",
+        "romaji": "Sumimasen, eki wa doko desu ka.",
+        "en": "Excuse me, where is the station?"
+      }
+    },
+    {
+      "id": "n5-007",
+      "level": "N5",
+      "category": "greetings",
+      "kanji": "はい",
+      "kana": "はい",
+      "romaji": "hai",
+      "english": "yes",
+      "pos": "expression",
+      "example": null
+    },
+    {
+      "id": "n5-008",
+      "level": "N5",
+      "category": "greetings",
+      "kanji": "いいえ",
+      "kana": "いいえ",
+      "romaji": "iie",
+      "english": "no",
+      "pos": "expression",
+      "example": null
+    },
+    {
+      "id": "n5-009",
+      "level": "N5",
+      "category": "greetings",
+      "kanji": "お願[ねが]いします",
+      "kana": "おねがいします",
+      "romaji": "onegaishimasu",
+      "english": "please (requesting something)",
+      "pos": "expression",
+      "example": null
+    },
+    {
+      "id": "n5-010",
+      "level": "N5",
+      "category": "greetings",
+      "kanji": "いただきます",
+      "kana": "いただきます",
+      "romaji": "itadakimasu",
+      "english": "said before eating",
+      "pos": "expression",
+      "example": null
+    },
+    {
+      "id": "n5-011",
+      "level": "N5",
+      "category": "greetings",
+      "kanji": "ごちそうさまでした",
+      "kana": "ごちそうさまでした",
+      "romaji": "gochisousama deshita",
+      "english": "thank you for the meal",
+      "pos": "expression",
+      "example": null
+    },
+    {
+      "id": "n5-012",
+      "level": "N5",
+      "category": "greetings",
+      "kanji": "お休[やす]みなさい",
+      "kana": "おやすみなさい",
+      "romaji": "oyasumi nasai",
+      "english": "good night",
+      "pos": "expression",
+      "example": null
+    },
+    {
+      "id": "n5-013",
+      "level": "N5",
+      "category": "greetings",
+      "kanji": "初[はじ]めまして",
+      "kana": "はじめまして",
+      "romaji": "hajimemashite",
+      "english": "nice to meet you",
+      "pos": "expression",
+      "example": null
+    },
+    {
+      "id": "n5-014",
+      "level": "N5",
+      "category": "numbers",
+      "kanji": "一[いち]",
+      "kana": "いち",
+      "romaji": "ichi",
+      "english": "one",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-015",
+      "level": "N5",
+      "category": "numbers",
+      "kanji": "二[に]",
+      "kana": "に",
+      "romaji": "ni",
+      "english": "two",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-016",
+      "level": "N5",
+      "category": "numbers",
+      "kanji": "三[さん]",
+      "kana": "さん",
+      "romaji": "san",
+      "english": "three",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-017",
+      "level": "N5",
+      "category": "numbers",
+      "kanji": "四[よん]",
+      "kana": "よん",
+      "romaji": "yon",
+      "english": "four",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-018",
+      "level": "N5",
+      "category": "numbers",
+      "kanji": "五[ご]",
+      "kana": "ご",
+      "romaji": "go",
+      "english": "five",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-019",
+      "level": "N5",
+      "category": "numbers",
+      "kanji": "六[ろく]",
+      "kana": "ろく",
+      "romaji": "roku",
+      "english": "six",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-020",
+      "level": "N5",
+      "category": "numbers",
+      "kanji": "七[なな]",
+      "kana": "なな",
+      "romaji": "nana",
+      "english": "seven",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-021",
+      "level": "N5",
+      "category": "numbers",
+      "kanji": "八[はち]",
+      "kana": "はち",
+      "romaji": "hachi",
+      "english": "eight",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-022",
+      "level": "N5",
+      "category": "numbers",
+      "kanji": "九[きゅう]",
+      "kana": "きゅう",
+      "romaji": "kyuu",
+      "english": "nine",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-023",
+      "level": "N5",
+      "category": "numbers",
+      "kanji": "十[じゅう]",
+      "kana": "じゅう",
+      "romaji": "juu",
+      "english": "ten",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-024",
+      "level": "N5",
+      "category": "numbers",
+      "kanji": "百[ひゃく]",
+      "kana": "ひゃく",
+      "romaji": "hyaku",
+      "english": "hundred",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-025",
+      "level": "N5",
+      "category": "numbers",
+      "kanji": "千[せん]",
+      "kana": "せん",
+      "romaji": "sen",
+      "english": "thousand",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-026",
+      "level": "N5",
+      "category": "time",
+      "kanji": "今日[きょう]",
+      "kana": "きょう",
+      "romaji": "kyou",
+      "english": "today",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-027",
+      "level": "N5",
+      "category": "time",
+      "kanji": "明日[あした]",
+      "kana": "あした",
+      "romaji": "ashita",
+      "english": "tomorrow",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-028",
+      "level": "N5",
+      "category": "time",
+      "kanji": "昨日[きのう]",
+      "kana": "きのう",
+      "romaji": "kinou",
+      "english": "yesterday",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-029",
+      "level": "N5",
+      "category": "time",
+      "kanji": "今[いま]",
+      "kana": "いま",
+      "romaji": "ima",
+      "english": "now",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-030",
+      "level": "N5",
+      "category": "time",
+      "kanji": "時間[じかん]",
+      "kana": "じかん",
+      "romaji": "jikan",
+      "english": "time / hours",
+      "pos": "noun",
+      "example": {
+        "jp": "時間[じかん]がありません。",
+        "romaji": "Jikan ga arimasen.",
+        "en": "There is no time."
+      }
+    },
+    {
+      "id": "n5-031",
+      "level": "N5",
+      "category": "time",
+      "kanji": "何時[なんじ]",
+      "kana": "なんじ",
+      "romaji": "nanji",
+      "english": "what time",
+      "pos": "noun",
+      "example": {
+        "jp": "今[いま]、何時[なんじ]ですか。",
+        "romaji": "Ima, nanji desu ka.",
+        "en": "What time is it now?"
+      }
+    },
+    {
+      "id": "n5-032",
+      "level": "N5",
+      "category": "time",
+      "kanji": "月曜日[げつようび]",
+      "kana": "げつようび",
+      "romaji": "getsuyoubi",
+      "english": "Monday",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-033",
+      "level": "N5",
+      "category": "time",
+      "kanji": "火曜日[かようび]",
+      "kana": "かようび",
+      "romaji": "kayoubi",
+      "english": "Tuesday",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-034",
+      "level": "N5",
+      "category": "time",
+      "kanji": "水曜日[すいようび]",
+      "kana": "すいようび",
+      "romaji": "suiyoubi",
+      "english": "Wednesday",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-035",
+      "level": "N5",
+      "category": "family",
+      "kanji": "家族[かぞく]",
+      "kana": "かぞく",
+      "romaji": "kazoku",
+      "english": "family",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-036",
+      "level": "N5",
+      "category": "family",
+      "kanji": "母[はは]",
+      "kana": "はは",
+      "romaji": "haha",
+      "english": "mother (own)",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-037",
+      "level": "N5",
+      "category": "family",
+      "kanji": "父[ちち]",
+      "kana": "ちち",
+      "romaji": "chichi",
+      "english": "father (own)",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-038",
+      "level": "N5",
+      "category": "family",
+      "kanji": "兄[あに]",
+      "kana": "あに",
+      "romaji": "ani",
+      "english": "older brother (own)",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-039",
+      "level": "N5",
+      "category": "family",
+      "kanji": "姉[あね]",
+      "kana": "あね",
+      "romaji": "ane",
+      "english": "older sister (own)",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-040",
+      "level": "N5",
+      "category": "family",
+      "kanji": "友達[ともだち]",
+      "kana": "ともだち",
+      "romaji": "tomodachi",
+      "english": "friend",
+      "pos": "noun",
+      "example": {
+        "jp": "彼[かれ]は私[わたし]の友達[ともだち]です。",
+        "romaji": "Kare wa watashi no tomodachi desu.",
+        "en": "He is my friend."
+      }
+    },
+    {
+      "id": "n5-041",
+      "level": "N5",
+      "category": "places",
+      "kanji": "学校[がっこう]",
+      "kana": "がっこう",
+      "romaji": "gakkou",
+      "english": "school",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-042",
+      "level": "N5",
+      "category": "places",
+      "kanji": "家[いえ]",
+      "kana": "いえ",
+      "romaji": "ie",
+      "english": "house / home",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-043",
+      "level": "N5",
+      "category": "places",
+      "kanji": "駅[えき]",
+      "kana": "えき",
+      "romaji": "eki",
+      "english": "station",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-044",
+      "level": "N5",
+      "category": "places",
+      "kanji": "病院[びょういん]",
+      "kana": "びょういん",
+      "romaji": "byouin",
+      "english": "hospital",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-045",
+      "level": "N5",
+      "category": "places",
+      "kanji": "トイレ",
+      "kana": "トイレ",
+      "romaji": "toire",
+      "english": "toilet / restroom",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-046",
+      "level": "N5",
+      "category": "places",
+      "kanji": "会社[かいしゃ]",
+      "kana": "かいしゃ",
+      "romaji": "kaisha",
+      "english": "company",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-047",
+      "level": "N5",
+      "category": "food",
+      "kanji": "水[みず]",
+      "kana": "みず",
+      "romaji": "mizu",
+      "english": "water",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-048",
+      "level": "N5",
+      "category": "food",
+      "kanji": "お茶[ちゃ]",
+      "kana": "おちゃ",
+      "romaji": "ocha",
+      "english": "tea",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-049",
+      "level": "N5",
+      "category": "food",
+      "kanji": "ご飯[はん]",
+      "kana": "ごはん",
+      "romaji": "gohan",
+      "english": "rice / meal",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-050",
+      "level": "N5",
+      "category": "food",
+      "kanji": "本[ほん]",
+      "kana": "ほん",
+      "romaji": "hon",
+      "english": "book",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-051",
+      "level": "N5",
+      "category": "food",
+      "kanji": "電話[でんわ]",
+      "kana": "でんわ",
+      "romaji": "denwa",
+      "english": "telephone",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-052",
+      "level": "N5",
+      "category": "food",
+      "kanji": "車[くるま]",
+      "kana": "くるま",
+      "romaji": "kuruma",
+      "english": "car",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n5-053",
+      "level": "N5",
+      "category": "verbs",
+      "kanji": "食[た]べる",
+      "kana": "たべる",
+      "romaji": "taberu",
+      "english": "to eat",
+      "pos": "verb",
+      "example": {
+        "jp": "朝[あさ]ご飯[はん]を食[た]べます。",
+        "romaji": "Asagohan o tabemasu.",
+        "en": "I eat breakfast."
+      }
+    },
+    {
+      "id": "n5-054",
+      "level": "N5",
+      "category": "verbs",
+      "kanji": "飲[の]む",
+      "kana": "のむ",
+      "romaji": "nomu",
+      "english": "to drink",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n5-055",
+      "level": "N5",
+      "category": "verbs",
+      "kanji": "見[み]る",
+      "kana": "みる",
+      "romaji": "miru",
+      "english": "to see / watch",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n5-056",
+      "level": "N5",
+      "category": "verbs",
+      "kanji": "行[い]く",
+      "kana": "いく",
+      "romaji": "iku",
+      "english": "to go",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n5-057",
+      "level": "N5",
+      "category": "verbs",
+      "kanji": "来[く]る",
+      "kana": "くる",
+      "romaji": "kuru",
+      "english": "to come",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n5-058",
+      "level": "N5",
+      "category": "verbs",
+      "kanji": "帰[かえ]る",
+      "kana": "かえる",
+      "romaji": "kaeru",
+      "english": "to return / go home",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n5-059",
+      "level": "N5",
+      "category": "verbs",
+      "kanji": "話[はな]す",
+      "kana": "はなす",
+      "romaji": "hanasu",
+      "english": "to speak",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n5-060",
+      "level": "N5",
+      "category": "verbs",
+      "kanji": "読[よ]む",
+      "kana": "よむ",
+      "romaji": "yomu",
+      "english": "to read",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n5-061",
+      "level": "N5",
+      "category": "verbs",
+      "kanji": "書[か]く",
+      "kana": "かく",
+      "romaji": "kaku",
+      "english": "to write",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n5-062",
+      "level": "N5",
+      "category": "verbs",
+      "kanji": "買[か]う",
+      "kana": "かう",
+      "romaji": "kau",
+      "english": "to buy",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n5-063",
+      "level": "N5",
+      "category": "verbs",
+      "kanji": "する",
+      "kana": "する",
+      "romaji": "suru",
+      "english": "to do",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n5-064",
+      "level": "N5",
+      "category": "verbs",
+      "kanji": "ある",
+      "kana": "ある",
+      "romaji": "aru",
+      "english": "to exist (inanimate)",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n5-065",
+      "level": "N5",
+      "category": "verbs",
+      "kanji": "いる",
+      "kana": "いる",
+      "romaji": "iru",
+      "english": "to exist (animate)",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n5-066",
+      "level": "N5",
+      "category": "adjectives",
+      "kanji": "大[おお]きい",
+      "kana": "おおきい",
+      "romaji": "ookii",
+      "english": "big",
+      "pos": "i-adjective",
+      "example": null
+    },
+    {
+      "id": "n5-067",
+      "level": "N5",
+      "category": "adjectives",
+      "kanji": "小[ちい]さい",
+      "kana": "ちいさい",
+      "romaji": "chiisai",
+      "english": "small",
+      "pos": "i-adjective",
+      "example": null
+    },
+    {
+      "id": "n5-068",
+      "level": "N5",
+      "category": "adjectives",
+      "kanji": "新[あたら]しい",
+      "kana": "あたらしい",
+      "romaji": "atarashii",
+      "english": "new",
+      "pos": "i-adjective",
+      "example": null
+    },
+    {
+      "id": "n5-069",
+      "level": "N5",
+      "category": "adjectives",
+      "kanji": "古[ふる]い",
+      "kana": "ふるい",
+      "romaji": "furui",
+      "english": "old (things)",
+      "pos": "i-adjective",
+      "example": null
+    },
+    {
+      "id": "n5-070",
+      "level": "N5",
+      "category": "adjectives",
+      "kanji": "いい",
+      "kana": "いい",
+      "romaji": "ii",
+      "english": "good",
+      "pos": "i-adjective",
+      "example": null
+    },
+    {
+      "id": "n5-071",
+      "level": "N5",
+      "category": "adjectives",
+      "kanji": "高[たか]い",
+      "kana": "たかい",
+      "romaji": "takai",
+      "english": "expensive / tall",
+      "pos": "i-adjective",
+      "example": null
+    },
+    {
+      "id": "n5-072",
+      "level": "N5",
+      "category": "adjectives",
+      "kanji": "安[やす]い",
+      "kana": "やすい",
+      "romaji": "yasui",
+      "english": "cheap",
+      "pos": "i-adjective",
+      "example": null
+    },
+    {
+      "id": "n5-073",
+      "level": "N5",
+      "category": "adjectives",
+      "kanji": "おいしい",
+      "kana": "おいしい",
+      "romaji": "oishii",
+      "english": "delicious",
+      "pos": "i-adjective",
+      "example": {
+        "jp": "この寿司[すし]はおいしいです。",
+        "romaji": "Kono sushi wa oishii desu.",
+        "en": "This sushi is delicious."
+      }
+    },
+    {
+      "id": "n5-074",
+      "level": "N5",
+      "category": "adjectives",
+      "kanji": "楽[たの]しい",
+      "kana": "たのしい",
+      "romaji": "tanoshii",
+      "english": "fun / enjoyable",
+      "pos": "i-adjective",
+      "example": null
+    },
+    {
+      "id": "n5-075",
+      "level": "N5",
+      "category": "questions",
+      "kanji": "何[なに]",
+      "kana": "なに",
+      "romaji": "nani",
+      "english": "what",
+      "pos": "pronoun",
+      "example": null
+    },
+    {
+      "id": "n5-076",
+      "level": "N5",
+      "category": "questions",
+      "kanji": "どこ",
+      "kana": "どこ",
+      "romaji": "doko",
+      "english": "where",
+      "pos": "pronoun",
+      "example": null
+    },
+    {
+      "id": "n5-077",
+      "level": "N5",
+      "category": "questions",
+      "kanji": "誰[だれ]",
+      "kana": "だれ",
+      "romaji": "dare",
+      "english": "who",
+      "pos": "pronoun",
+      "example": null
+    },
+    {
+      "id": "n5-078",
+      "level": "N5",
+      "category": "questions",
+      "kanji": "いつ",
+      "kana": "いつ",
+      "romaji": "itsu",
+      "english": "when",
+      "pos": "pronoun",
+      "example": null
+    },
+    {
+      "id": "n5-079",
+      "level": "N5",
+      "category": "questions",
+      "kanji": "どうして",
+      "kana": "どうして",
+      "romaji": "doushite",
+      "english": "why",
+      "pos": "adverb",
+      "example": null
+    },
+    {
+      "id": "n5-080",
+      "level": "N5",
+      "category": "questions",
+      "kanji": "どうやって",
+      "kana": "どうやって",
+      "romaji": "douyatte",
+      "english": "how",
+      "pos": "adverb",
+      "example": null
+    },
+    {
+      "id": "n4-001",
+      "level": "N4",
+      "category": "verbs",
+      "kanji": "準備[じゅんび]する",
+      "kana": "じゅんびする",
+      "romaji": "junbi suru",
+      "english": "to prepare",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n4-002",
+      "level": "N4",
+      "category": "verbs",
+      "kanji": "続[つづ]ける",
+      "kana": "つづける",
+      "romaji": "tsuzukeru",
+      "english": "to continue",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n4-003",
+      "level": "N4",
+      "category": "verbs",
+      "kanji": "決[き]める",
+      "kana": "きめる",
+      "romaji": "kimeru",
+      "english": "to decide",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n4-004",
+      "level": "N4",
+      "category": "verbs",
+      "kanji": "忘[わす]れる",
+      "kana": "わすれる",
+      "romaji": "wasureru",
+      "english": "to forget",
+      "pos": "verb",
+      "example": {
+        "jp": "宿題[しゅくだい]を忘[わす]れました。",
+        "romaji": "Shukudai o wasuremashita.",
+        "en": "I forgot my homework."
+      }
+    },
+    {
+      "id": "n4-005",
+      "level": "N4",
+      "category": "verbs",
+      "kanji": "覚[おぼ]える",
+      "kana": "おぼえる",
+      "romaji": "oboeru",
+      "english": "to memorize",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n4-006",
+      "level": "N4",
+      "category": "verbs",
+      "kanji": "説明[せつめい]する",
+      "kana": "せつめいする",
+      "romaji": "setsumei suru",
+      "english": "to explain",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n4-007",
+      "level": "N4",
+      "category": "abstract",
+      "kanji": "経験[けいけん]",
+      "kana": "けいけん",
+      "romaji": "keiken",
+      "english": "experience",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n4-008",
+      "level": "N4",
+      "category": "abstract",
+      "kanji": "習慣[しゅうかん]",
+      "kana": "しゅうかん",
+      "romaji": "shuukan",
+      "english": "habit",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n4-009",
+      "level": "N4",
+      "category": "abstract",
+      "kanji": "都合[つごう]",
+      "kana": "つごう",
+      "romaji": "tsugou",
+      "english": "convenience / circumstances",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n4-010",
+      "level": "N4",
+      "category": "time",
+      "kanji": "予定[よてい]",
+      "kana": "よてい",
+      "romaji": "yotei",
+      "english": "plan / schedule",
+      "pos": "noun",
+      "example": {
+        "jp": "明日[あした]の予定[よてい]は何[なん]ですか。",
+        "romaji": "Ashita no yotei wa nan desu ka.",
+        "en": "What are your plans for tomorrow?"
+      }
+    },
+    {
+      "id": "n4-011",
+      "level": "N4",
+      "category": "places",
+      "kanji": "都会[とかい]",
+      "kana": "とかい",
+      "romaji": "tokai",
+      "english": "city",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n4-012",
+      "level": "N4",
+      "category": "places",
+      "kanji": "田舎[いなか]",
+      "kana": "いなか",
+      "romaji": "inaka",
+      "english": "countryside",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n4-013",
+      "level": "N4",
+      "category": "adjectives",
+      "kanji": "便利[べんり]",
+      "kana": "べんり",
+      "romaji": "benri",
+      "english": "convenient",
+      "pos": "na-adjective",
+      "example": null
+    },
+    {
+      "id": "n4-014",
+      "level": "N4",
+      "category": "adjectives",
+      "kanji": "不便[ふべん]",
+      "kana": "ふべん",
+      "romaji": "fuben",
+      "english": "inconvenient",
+      "pos": "na-adjective",
+      "example": null
+    },
+    {
+      "id": "n4-015",
+      "level": "N4",
+      "category": "adjectives",
+      "kanji": "大切[たいせつ]",
+      "kana": "たいせつ",
+      "romaji": "taisetsu",
+      "english": "important / precious",
+      "pos": "na-adjective",
+      "example": null
+    },
+    {
+      "id": "n4-016",
+      "level": "N4",
+      "category": "abstract",
+      "kanji": "心配[しんぱい]",
+      "kana": "しんぱい",
+      "romaji": "shinpai",
+      "english": "worry",
+      "pos": "noun / na-adjective",
+      "example": {
+        "jp": "心配[しんぱい]しないでください。",
+        "romaji": "Shinpai shinaide kudasai.",
+        "en": "Please don't worry."
+      }
+    },
+    {
+      "id": "n4-017",
+      "level": "N4",
+      "category": "adjectives",
+      "kanji": "残念[ざんねん]",
+      "kana": "ざんねん",
+      "romaji": "zannen",
+      "english": "regrettable / a shame",
+      "pos": "na-adjective",
+      "example": null
+    },
+    {
+      "id": "n4-018",
+      "level": "N4",
+      "category": "adjectives",
+      "kanji": "十分[じゅうぶん]",
+      "kana": "じゅうぶん",
+      "romaji": "juubun",
+      "english": "enough / sufficient",
+      "pos": "na-adjective / adverb",
+      "example": null
+    },
+    {
+      "id": "n4-019",
+      "level": "N4",
+      "category": "abstract",
+      "kanji": "突然[とつぜん]",
+      "kana": "とつぜん",
+      "romaji": "totsuzen",
+      "english": "suddenly",
+      "pos": "adverb",
+      "example": null
+    },
+    {
+      "id": "n4-020",
+      "level": "N4",
+      "category": "time",
+      "kanji": "最近[さいきん]",
+      "kana": "さいきん",
+      "romaji": "saikin",
+      "english": "recently",
+      "pos": "noun / adverb",
+      "example": null
+    },
+    {
+      "id": "n4-021",
+      "level": "N4",
+      "category": "abstract",
+      "kanji": "必[かなら]ず",
+      "kana": "かならず",
+      "romaji": "kanarazu",
+      "english": "certainly / without fail",
+      "pos": "adverb",
+      "example": null
+    },
+    {
+      "id": "n4-022",
+      "level": "N4",
+      "category": "abstract",
+      "kanji": "特[とく]に",
+      "kana": "とくに",
+      "romaji": "tokuni",
+      "english": "especially",
+      "pos": "adverb",
+      "example": null
+    },
+    {
+      "id": "n4-023",
+      "level": "N4",
+      "category": "abstract",
+      "kanji": "例[たと]えば",
+      "kana": "たとえば",
+      "romaji": "tatoeba",
+      "english": "for example",
+      "pos": "adverb",
+      "example": null
+    },
+    {
+      "id": "n4-024",
+      "level": "N4",
+      "category": "society",
+      "kanji": "環境[かんきょう]",
+      "kana": "かんきょう",
+      "romaji": "kankyou",
+      "english": "environment",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n4-025",
+      "level": "N4",
+      "category": "verbs",
+      "kanji": "参加[さんか]する",
+      "kana": "さんかする",
+      "romaji": "sanka suru",
+      "english": "to participate",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n4-026",
+      "level": "N4",
+      "category": "verbs",
+      "kanji": "相談[そうだん]する",
+      "kana": "そうだんする",
+      "romaji": "soudan suru",
+      "english": "to consult",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n4-027",
+      "level": "N4",
+      "category": "verbs",
+      "kanji": "我慢[がまん]する",
+      "kana": "がまんする",
+      "romaji": "gaman suru",
+      "english": "to endure / put up with",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n4-028",
+      "level": "N4",
+      "category": "verbs",
+      "kanji": "混雑[こんざつ]する",
+      "kana": "こんざつする",
+      "romaji": "konzatsu suru",
+      "english": "to be crowded",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n4-029",
+      "level": "N4",
+      "category": "verbs",
+      "kanji": "進歩[しんぽ]する",
+      "kana": "しんぽする",
+      "romaji": "shinpo suru",
+      "english": "to progress",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n4-030",
+      "level": "N4",
+      "category": "verbs",
+      "kanji": "引[ひ]っ越[こ]す",
+      "kana": "ひっこす",
+      "romaji": "hikkosu",
+      "english": "to move (residence)",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n3-001",
+      "level": "N3",
+      "category": "society",
+      "kanji": "影響[えいきょう]",
+      "kana": "えいきょう",
+      "romaji": "eikyou",
+      "english": "influence / effect",
+      "pos": "noun",
+      "example": {
+        "jp": "天気[てんき]は気分[きぶん]に影響[えいきょう]します。",
+        "romaji": "Tenki wa kibun ni eikyou shimasu.",
+        "en": "Weather affects mood."
+      }
+    },
+    {
+      "id": "n3-002",
+      "level": "N3",
+      "category": "abstract",
+      "kanji": "状況[じょうきょう]",
+      "kana": "じょうきょう",
+      "romaji": "joukyou",
+      "english": "situation",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n3-003",
+      "level": "N3",
+      "category": "abstract",
+      "kanji": "傾向[けいこう]",
+      "kana": "けいこう",
+      "romaji": "keikou",
+      "english": "tendency",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n3-004",
+      "level": "N3",
+      "category": "abstract",
+      "kanji": "意識[いしき]",
+      "kana": "いしき",
+      "romaji": "ishiki",
+      "english": "awareness / consciousness",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n3-005",
+      "level": "N3",
+      "category": "verbs",
+      "kanji": "判断[はんだん]する",
+      "kana": "はんだんする",
+      "romaji": "handan suru",
+      "english": "to judge",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n3-006",
+      "level": "N3",
+      "category": "society",
+      "kanji": "対策[たいさく]",
+      "kana": "たいさく",
+      "romaji": "taisaku",
+      "english": "countermeasure",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n3-007",
+      "level": "N3",
+      "category": "verbs",
+      "kanji": "実現[じつげん]する",
+      "kana": "じつげんする",
+      "romaji": "jitsugen suru",
+      "english": "to realize / bring about",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n3-008",
+      "level": "N3",
+      "category": "verbs",
+      "kanji": "検討[けんとう]する",
+      "kana": "けんとうする",
+      "romaji": "kentou suru",
+      "english": "to consider / examine",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n3-009",
+      "level": "N3",
+      "category": "verbs",
+      "kanji": "争[あらそ]う",
+      "kana": "あらそう",
+      "romaji": "arasou",
+      "english": "to dispute / compete",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n3-010",
+      "level": "N3",
+      "category": "verbs",
+      "kanji": "主張[しゅちょう]する",
+      "kana": "しゅちょうする",
+      "romaji": "shuchou suru",
+      "english": "to assert / claim",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n3-011",
+      "level": "N3",
+      "category": "abstract",
+      "kanji": "矛盾[むじゅん]",
+      "kana": "むじゅん",
+      "romaji": "mujun",
+      "english": "contradiction",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n3-012",
+      "level": "N3",
+      "category": "verbs",
+      "kanji": "維持[いじ]する",
+      "kana": "いじする",
+      "romaji": "iji suru",
+      "english": "to maintain",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n3-013",
+      "level": "N3",
+      "category": "verbs",
+      "kanji": "発展[はってん]する",
+      "kana": "はってんする",
+      "romaji": "hatten suru",
+      "english": "to develop",
+      "pos": "verb",
+      "example": null
+    },
+    {
+      "id": "n3-014",
+      "level": "N3",
+      "category": "society",
+      "kanji": "課題[かだい]",
+      "kana": "かだい",
+      "romaji": "kadai",
+      "english": "issue / task",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n3-015",
+      "level": "N3",
+      "category": "abstract",
+      "kanji": "現状[げんじょう]",
+      "kana": "げんじょう",
+      "romaji": "genjou",
+      "english": "current situation",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n3-016",
+      "level": "N3",
+      "category": "adjectives",
+      "kanji": "慎重[しんちょう]",
+      "kana": "しんちょう",
+      "romaji": "shinchou",
+      "english": "cautious / careful",
+      "pos": "na-adjective",
+      "example": null
+    },
+    {
+      "id": "n3-017",
+      "level": "N3",
+      "category": "adjectives",
+      "kanji": "曖昧[あいまい]",
+      "kana": "あいまい",
+      "romaji": "aimai",
+      "english": "ambiguous / vague",
+      "pos": "na-adjective",
+      "example": {
+        "jp": "彼[かれ]の返事[へんじ]は曖昧[あいまい]でした。",
+        "romaji": "Kare no henji wa aimai deshita.",
+        "en": "His reply was ambiguous."
+      }
+    },
+    {
+      "id": "n3-018",
+      "level": "N3",
+      "category": "society",
+      "kanji": "見解[けんかい]",
+      "kana": "けんかい",
+      "romaji": "kenkai",
+      "english": "viewpoint / opinion",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n3-019",
+      "level": "N3",
+      "category": "society",
+      "kanji": "世論[せろん]",
+      "kana": "せろん",
+      "romaji": "seron",
+      "english": "public opinion",
+      "pos": "noun",
+      "example": null
+    },
+    {
+      "id": "n3-020",
+      "level": "N3",
+      "category": "abstract",
+      "kanji": "皮肉[ひにく]",
+      "kana": "ひにく",
+      "romaji": "hiniku",
+      "english": "irony / sarcasm",
+      "pos": "noun",
+      "example": null
+    }
+  ]
+}

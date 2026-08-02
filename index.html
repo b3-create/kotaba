@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>言葉 Kotoba — JLPT Vocabulary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ai:#233A5E;          /* deep indigo — primary */
+    --ai-2:#32517F;
+    --ai-soft:#EEF1F7;
+    --washi:#FAF7F0;       /* warm paper background */
+    --washi-2:#F1ECDF;
+    --ink:#22201B;
+    --ink-soft:#635E52;
+    --n5:#5C8A5C;          /* sage green */
+    --n5-soft:#E7EFE2;
+    --n4:#C08A2E;          /* amber gold */
+    --n4-soft:#F5EBD6;
+    --n3:#233A5E;          /* deep indigo */
+    --n3-soft:#E4E9F2;
+    --hanko:#A6402F;       /* seal-stamp red */
+    --line:#E2DBC8;
+    --shadow: 0 10px 30px -12px rgba(35,58,94,.18);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 100% -10%, #F5EEDB 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, #EEF1F7 0%, transparent 55%),
+      var(--washi);
+    color:var(--ink);
+    font-family:'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .romaji, .mono{ font-family:'JetBrains Mono', monospace; }
+  .display{ font-family:'Shippori Mincho', serif; }
+
+  /* ---------- Header ---------- */
+  header.top{
+    position:sticky; top:0; z-index:40;
+    backdrop-filter: blur(10px);
+    background: rgba(250,247,240,.86);
+    border-bottom:1px solid var(--line);
+  }
+  .top-inner{
+    max-width:1120px; margin:0 auto; padding:18px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+  }
+  .brand{ display:flex; align-items:center; gap:14px; }
+  .brand-mark{
+    width:46px;height:46px; border-radius:10px;
+    background:var(--ai); color:var(--washi);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Shippori Mincho',serif; font-size:22px; font-weight:800;
+    box-shadow: var(--shadow);
+    flex-shrink:0;
+  }
+  .brand h1{
+    font-family:'Shippori Mincho', serif; font-weight:800; font-size:22px; margin:0; letter-spacing:.02em;
+    color:var(--ai);
+  }
+  .brand p{ margin:1px 0 0; font-size:12.5px; color:var(--ink-soft); }
+  .progress-pill{
+    display:flex; align-items:center; gap:10px;
+    background:var(--ai-soft); border:1px solid #DCE2EF;
+    padding:8px 16px; border-radius:999px; font-size:13px; color:var(--ai-2);
+  }
+  .progress-pill strong{ color:var(--ai); font-family:'JetBrains Mono',monospace; }
+
+  /* ---------- Level tabs ---------- */
+  .level-nav{
+    max-width:1120px; margin:0 auto; padding:0 24px 18px;
+    display:flex; gap:10px; flex-wrap:wrap;
+  }
+  .level-tab{
+    flex:1; min-width:220px;
+    border:1.5px solid var(--line); background:#fff;
+    border-radius:var(--radius); padding:14px 18px; cursor:pointer;
+    text-align:left; transition:.18s ease; position:relative; overflow:hidden;
+  }
+  .level-tab:hover{ transform:translateY(-2px); box-shadow:var(--shadow); }
+  .level-tab .lv-top{ display:flex; align-items:baseline; justify-content:space-between; }
+  .level-tab .lv-name{ font-family:'Shippori Mincho',serif; font-weight:800; font-size:19px; }
+  .level-tab .lv-label{ font-size:11.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.08em; }
+  .level-tab .lv-focus{ font-size:12.5px; color:var(--ink-soft); margin-top:6px; line-height:1.4;}
+  .level-tab .lv-bar{ height:5px; border-radius:4px; background:var(--washi-2); margin-top:12px; overflow:hidden; }
+  .level-tab .lv-bar-fill{ height:100%; border-radius:4px; transition:width .4s ease; }
+  .level-tab .lv-count{ margin-top:6px; font-size:11.5px; font-family:'JetBrains Mono',monospace; color:var(--ink-soft); }
+  .level-tab[data-level="N5"].active{ border-color:var(--n5); background:var(--n5-soft); }
+  .level-tab[data-level="N4"].active{ border-color:var(--n4); background:var(--n4-soft); }
+  .level-tab[data-level="N3"].active{ border-color:var(--n3); background:var(--n3-soft); }
+  .level-tab[data-level="N5"] .lv-bar-fill{ background:var(--n5); }
+  .level-tab[data-level="N4"] .lv-bar-fill{ background:var(--n4); }
+  .level-tab[data-level="N3"] .lv-bar-fill{ background:var(--n3); }
+  .level-tab[data-level="N5"] .lv-name{ color:var(--n5); }
+  .level-tab[data-level="N4"] .lv-name{ color:var(--n4); }
+  .level-tab[data-level="N3"] .lv-name{ color:var(--n3); }
+
+  /* ---------- Controls ---------- */
+  .controls{
+    max-width:1120px; margin:0 auto; padding:0 24px 16px;
+    display:flex; gap:12px; flex-wrap:wrap; align-items:center;
+  }
+  .search-box{
+    flex:1; min-width:220px; display:flex; align-items:center; gap:8px;
+    background:#fff; border:1.5px solid var(--line); border-radius:10px; padding:10px 14px;
+  }
+  .search-box input{
+    border:none; outline:none; font-size:14.5px; flex:1; background:transparent; color:var(--ink); font-family:inherit;
+  }
+  .search-box svg{ flex-shrink:0; opacity:.5; }
+  .chip-row{ display:flex; gap:8px; flex-wrap:wrap; }
+  .chip{
+    border:1px solid var(--line); background:#fff; border-radius:999px;
+    padding:7px 14px; font-size:12.5px; cursor:pointer; color:var(--ink-soft);
+    transition:.15s; white-space:nowrap;
+  }
+  .chip:hover{ border-color:var(--ai-2); color:var(--ai-2); }
+  .chip.active{ background:var(--ai); color:var(--washi); border-color:var(--ai); }
+  select.status-filter{
+    border:1.5px solid var(--line); border-radius:10px; padding:9px 12px; font-size:13px;
+    background:#fff; color:var(--ink); font-family:inherit; cursor:pointer;
+  }
+
+  main{ max-width:1120px; margin:0 auto; padding:8px 24px 60px; }
+
+  .cat-row{ margin-bottom:18px; }
+
+  /* ---------- Card grid ---------- */
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px;
+  }
+  .card{
+    background:#fff; border:1.5px solid var(--line); border-radius:var(--radius);
+    padding:18px 16px 14px; cursor:pointer; position:relative;
+    transition:.18s ease; min-height:170px; display:flex; flex-direction:column;
+  }
+  .card:hover{ transform:translateY(-3px); box-shadow:var(--shadow); border-color:var(--ai-2); }
+  .card .cat-icon{ position:absolute; top:12px; right:12px; font-size:14px; opacity:.55; }
+  .card .kanji{ font-family:'Shippori Mincho',serif; font-size:26px; font-weight:700; line-height:1.5; color:var(--ink); }
+  .card .kanji ruby rt{ font-size:11px; font-family:'Zen Kaku Gothic New',sans-serif; color:var(--ai-2); }
+  .card .romaji{ font-size:12.5px; color:var(--ink-soft); margin-top:4px; }
+  .card .english{ font-size:14px; margin-top:auto; padding-top:10px; color:var(--ink); font-weight:500; }
+  .card .card-foot{ display:flex; align-items:center; justify-content:space-between; margin-top:10px; }
+  .card .lvbadge{ font-size:10px; font-family:'JetBrains Mono',monospace; padding:2px 7px; border-radius:5px; font-weight:500; }
+  .card[data-level="N5"] .lvbadge{ background:var(--n5-soft); color:var(--n5); }
+  .card[data-level="N4"] .lvbadge{ background:var(--n4-soft); color:var(--n4); }
+  .card[data-level="N3"] .lvbadge{ background:var(--n3-soft); color:var(--n3); }
+  .icon-btn{
+    width:30px; height:30px; border-radius:8px; border:1px solid var(--line); background:var(--washi);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; transition:.15s;
+  }
+  .icon-btn:hover{ background:var(--ai-soft); border-color:var(--ai-2); }
+  .icon-btn.learned{ background:var(--hanko); border-color:var(--hanko); }
+  .icon-btn.learned svg{ stroke:#fff; }
+  .icon-btn svg{ stroke:var(--ink-soft); }
+  .card-actions{ display:flex; gap:6px; }
+
+  .empty-state{
+    text-align:center; padding:60px 20px; color:var(--ink-soft);
+  }
+  .empty-state .em-mark{ font-family:'Shippori Mincho',serif; font-size:40px; color:var(--ai-2); opacity:.4; margin-bottom:10px;}
+
+  /* ---------- Modal ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(34,32,27,.45); backdrop-filter:blur(3px);
+    display:none; align-items:center; justify-content:center; z-index:100; padding:20px;
+  }
+  .overlay.show{ display:flex; }
+  .modal{
+    background:#fff; border-radius:20px; max-width:460px; width:100%;
+    padding:34px 30px 26px; position:relative; box-shadow:0 30px 60px -20px rgba(0,0,0,.35);
+    border-top:5px solid var(--ai);
+  }
+  .modal[data-level="N5"]{ border-top-color:var(--n5); }
+  .modal[data-level="N4"]{ border-top-color:var(--n4); }
+  .modal[data-level="N3"]{ border-top-color:var(--n3); }
+  .modal .close-x{
+    position:absolute; top:16px; right:16px; width:32px;height:32px;border-radius:8px;
+    border:none; background:var(--washi); cursor:pointer; display:flex;align-items:center;justify-content:center;
+  }
+  .modal .m-lvbadge{ font-size:11px; font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft); }
+  .modal .m-kanji{ font-family:'Shippori Mincho',serif; font-size:48px; font-weight:800; margin:10px 0 2px; line-height:1.4; }
+  .modal .m-kanji ruby rt{ font-size:16px; color:var(--ai-2); font-family:'Zen Kaku Gothic New',sans-serif; }
+  .modal .m-romaji{ font-family:'JetBrains Mono',monospace; color:var(--ink-soft); font-size:15px; }
+  .modal .m-english{ font-size:19px; font-weight:700; margin-top:14px; color:var(--ink); }
+  .modal .m-pos{ font-size:12px; color:var(--ink-soft); margin-top:2px; font-style:italic; }
+  .modal .m-audio-row{ display:flex; gap:10px; margin-top:18px; }
+  .btn{
+    border:none; border-radius:10px; padding:11px 18px; font-size:13.5px; font-weight:700;
+    cursor:pointer; display:flex; align-items:center; gap:8px; font-family:inherit; transition:.15s;
+  }
+  .btn-primary{ background:var(--ai); color:#fff; }
+  .btn-primary:hover{ background:var(--ai-2); }
+  .btn-ghost{ background:var(--washi); color:var(--ink); border:1px solid var(--line); }
+  .btn-ghost:hover{ border-color:var(--ai-2); }
+  .btn-ghost.learned{ background:var(--hanko); color:#fff; border-color:var(--hanko); }
+  .m-example{
+    margin-top:20px; background:var(--washi); border-radius:12px; padding:14px 16px; border:1px solid var(--line);
+  }
+  .m-example .ex-label{ font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft); margin-bottom:6px; }
+  .m-example .ex-jp{ font-family:'Shippori Mincho',serif; font-size:17px; }
+  .m-example .ex-jp ruby rt{ font-size:10px; color:var(--ai-2); font-family:'Zen Kaku Gothic New',sans-serif;}
+  .m-example .ex-romaji{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink-soft); margin-top:5px;}
+  .m-example .ex-en{ font-size:13px; margin-top:5px; color:var(--ink-soft); }
+
+  /* ---------- Notes / Tips section ---------- */
+  .section-title{
+    display:flex; align-items:center; gap:10px; margin:44px 0 16px;
+  }
+  .section-title h2{ font-family:'Shippori Mincho',serif; font-size:22px; margin:0; color:var(--ai); }
+  .section-title .line{ flex:1; height:1px; background:var(--line); }
+  .tips-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+  .tip-card{
+    background:#fff; border:1.5px solid var(--line); border-radius:var(--radius); padding:18px;
+    border-left:4px solid var(--ai);
+  }
+  .tip-card h3{ font-size:14.5px; margin:0 0 8px; color:var(--ai); font-weight:700; }
+  .tip-card p{ font-size:13px; line-height:1.6; color:var(--ink-soft); margin:0; }
+
+  footer{ text-align:center; padding:36px 20px 50px; color:var(--ink-soft); font-size:12px; }
+  footer .fmark{ font-family:'Shippori Mincho',serif; color:var(--ai-2); font-size:15px; margin-bottom:6px; }
+
+  @media (max-width:640px){
+    .top-inner{ flex-direction:column; align-items:flex-start; gap:12px; }
+    .progress-pill{ align-self:stretch; justify-content:center; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="brand-mark">言</div>
+      <div>
+        <h1>Kotoba</h1>
+        <p>JLPT vocabulary, N5 → N3</p>
+      </div>
+    </div>
+    <div class="progress-pill" id="overallProgress">
+      <span>Learned</span>
+      <strong id="overallCount">0 / 0</strong>
+    </div>
+  </div>
+
+  <nav class="level-nav" id="levelNav"></nav>
+
+  <div class="controls">
+    <div class="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Search kanji, kana, romaji, or English…">
+    </div>
+    <select class="status-filter" id="statusFilter">
+      <option value="all">All words</option>
+      <option value="learned">Learned only</option>
+      <option value="unlearned">Not learned yet</option>
+    </select>
+  </div>
+  <div class="controls" style="padding-top:0;">
+    <div class="chip-row" id="categoryRow"></div>
+  </div>
+</header>
+
+<main>
+  <div class="grid" id="wordGrid"></div>
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <div class="em-mark">見つかりません</div>
+    <div>No words match your filters — try clearing the search or picking a different category.</div>
+  </div>
+
+  <div class="section-title"><h2>Notes &amp; Tips</h2><div class="line"></div></div>
+  <div class="tips-grid" id="tipsGrid"></div>
+</main>
+
+<footer>
+  <div class="fmark">言葉</div>
+  Kotoba is a personal study tool. Audio is generated live by your browser's speech engine — no files stored, no size limit as the word list grows.
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+    <button class="close-x" id="closeModal">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#635E52" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="m-lvbadge" id="mLevel"></div>
+    <div class="m-kanji" id="mKanji"></div>
+    <div class="m-romaji" id="mRomaji"></div>
+    <div class="m-english" id="mEnglish"></div>
+    <div class="m-pos" id="mPos"></div>
+    <div class="m-audio-row">
+      <button class="btn btn-primary" id="mPlayBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Play audio
+      </button>
+      <button class="btn btn-ghost" id="mLearnBtn">Mark as learned</button>
+    </div>
+    <div class="m-example" id="mExampleWrap" style="display:none;">
+      <div class="ex-label">Example</div>
+      <div class="ex-jp" id="mExJp"></div>
+      <div class="ex-romaji" id="mExRomaji"></div>
+      <div class="ex-en" id="mExEn"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let DATA = null;
+let words = [];
+let state = {
+  level: 'N5',
+  category: 'all',
+  status: 'all',
+  search: ''
+};
+let learned = new Set(JSON.parse(localStorage.getItem('kotoba_learned') || '[]'));
+
+function saveLearned(){
+  localStorage.setItem('kotoba_learned', JSON.stringify([...learned]));
+}
+
+// Convert "食[た]べる" -> ruby HTML
+function renderFurigana(text){
+  if(!text) return '';
+  return text.replace(/([^\s\[\]]+)\[([^\]]+)\]/g, '<ruby>$1<rt>$2</rt></ruby>');
+}
+
+function speak(text){
+  if(!('speechSynthesis' in window)){
+    alert('Speech synthesis is not supported in this browser.');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'ja-JP';
+  utter.rate = 0.85;
+  const voices = window.speechSynthesis.getVoices();
+  const jaVoice = voices.find(v => v.lang && v.lang.startsWith('ja'));
+  if(jaVoice) utter.voice = jaVoice;
+  window.speechSynthesis.speak(utter);
+}
+// warm up voice list (some browsers load async)
+if('speechSynthesis' in window){ window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices(); }
+
+function plainKana(kanjiField, kanaField){
+  return kanaField || kanjiField.replace(/\[[^\]]+\]/g, '');
+}
+
+async function init(){
+  const res = await fetch('vocabulary.json');
+  DATA = await res.json();
+  words = DATA.words;
+  buildLevelNav();
+  buildCategoryRow();
+  buildTips();
+  bindControls();
+  render();
+}
+
+function levelCounts(level){
+  const inLevel = words.filter(w => w.level === level);
+  const learnedInLevel = inLevel.filter(w => learned.has(w.id)).length;
+  return { included: inLevel.length, learnedCount: learnedInLevel, target: DATA.meta.levels[level].target_total };
+}
+
+function buildLevelNav(){
+  const nav = document.getElementById('levelNav');
+  nav.innerHTML = '';
+  ['N5','N4','N3'].forEach(level => {
+    const meta = DATA.meta.levels[level];
+    const c = levelCounts(level);
+    const pct = c.included ? Math.round((c.learnedCount / c.included) * 100) : 0;
+    const div = document.createElement('div');
+    div.className = 'level-tab' + (state.level === level ? ' active' : '');
+    div.dataset.level = level;
+    div.innerHTML = `
+      <div class="lv-top">
+        <span class="lv-name">${level}</span>
+        <span class="lv-label">${meta.label}</span>
+      </div>
+      <div class="lv-focus">${meta.focus}</div>
+      <div class="lv-bar"><div class="lv-bar-fill" style="width:${pct}%"></div></div>
+      <div class="lv-count">${c.learnedCount}/${c.included} learned · target ~${meta.target_total.toLocaleString()} words</div>
+    `;
+    div.addEventListener('click', () => { state.level = level; state.category='all'; buildLevelNav(); buildCategoryRow(); render(); });
+    nav.appendChild(div);
+  });
+  updateOverallProgress();
+}
+
+function updateOverallProgress(){
+  const total = words.length;
+  const done = words.filter(w => learned.has(w.id)).length;
+  document.getElementById('overallCount').textContent = `${done} / ${total}`;
+}
+
+function buildCategoryRow(){
+  const row = document.getElementById('categoryRow');
+  row.innerHTML = '';
+  const allChip = document.createElement('button');
+  allChip.className = 'chip' + (state.category === 'all' ? ' active' : '');
+  allChip.textContent = 'All categories';
+  allChip.addEventListener('click', () => { state.category = 'all'; buildCategoryRow(); render(); });
+  row.appendChild(allChip);
+
+  const catsInLevel = [...new Set(words.filter(w => w.level === state.level).map(w => w.category))];
+  DATA.categories.filter(c => catsInLevel.includes(c.id)).forEach(cat => {
+    const chip = document.createElement('button');
+    chip.className = 'chip' + (state.category === cat.id ? ' active' : '');
+    chip.textContent = `${cat.icon} ${cat.name}`;
+    chip.addEventListener('click', () => { state.category = cat.id; buildCategoryRow(); render(); });
+    row.appendChild(chip);
+  });
+}
+
+function buildTips(){
+  const grid = document.getElementById('tipsGrid');
+  grid.innerHTML = '';
+  DATA.tips.forEach(tip => {
+    const div = document.createElement('div');
+    div.className = 'tip-card';
+    div.innerHTML = `<h3>${tip.title}</h3><p>${tip.body}</p>`;
+    grid.appendChild(div);
+  });
+}
+
+function bindControls(){
+  document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value.toLowerCase(); render(); });
+  document.getElementById('statusFilter').addEventListener('change', e => { state.status = e.target.value; render(); });
+  document.getElementById('closeModal').addEventListener('click', closeModal);
+  document.getElementById('overlay').addEventListener('click', e => { if(e.target.id === 'overlay') closeModal(); });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+}
+
+function matchesFilters(w){
+  if(w.level !== state.level) return false;
+  if(state.category !== 'all' && w.category !== state.category) return false;
+  if(state.status === 'learned' && !learned.has(w.id)) return false;
+  if(state.status === 'unlearned' && learned.has(w.id)) return false;
+  if(state.search){
+    const hay = [w.kanji, w.kana, w.romaji, w.english].join(' ').toLowerCase().replace(/[\[\]]/g,'');
+    if(!hay.includes(state.search)) return false;
+  }
+  return true;
+}
+
+function render(){
+  const grid = document.getElementById('wordGrid');
+  const empty = document.getElementById('emptyState');
+  const filtered = words.filter(matchesFilters);
+  grid.innerHTML = '';
+  empty.style.display = filtered.length ? 'none' : 'block';
+
+  filtered.forEach(w => {
+    const cat = DATA.categories.find(c => c.id === w.category);
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.level = w.level;
+    const isLearned = learned.has(w.id);
+    card.innerHTML = `
+      <span class="cat-icon">${cat ? cat.icon : ''}</span>
+      <div class="kanji">${renderFurigana(w.kanji)}</div>
+      <div class="romaji">${w.romaji}</div>
+      <div class="english">${w.english}</div>
+      <div class="card-foot">
+        <span class="lvbadge">${w.level}</span>
+        <div class="card-actions">
+          <button class="icon-btn play-btn" title="Play audio">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#635E52" stroke-width="2"><path d="M8 5v14l11-7z" fill="#635E52" stroke="none"/></svg>
+          </button>
+          <button class="icon-btn learn-btn ${isLearned ? 'learned' : ''}" title="Mark learned">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#635E52" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+        </div>
+      </div>
+    `;
+    card.querySelector('.play-btn').addEventListener('click', e => { e.stopPropagation(); speak(plainKana(w.kanji, w.kana)); });
+    card.querySelector('.learn-btn').addEventListener('click', e => {
+      e.stopPropagation();
+      toggleLearned(w.id);
+      e.currentTarget.classList.toggle('learned');
+      buildLevelNav();
+    });
+    card.addEventListener('click', () => openModal(w));
+    grid.appendChild(card);
+  });
+}
+
+function toggleLearned(id){
+  if(learned.has(id)) learned.delete(id); else learned.add(id);
+  saveLearned();
+  updateOverallProgress();
+}
+
+let currentWord = null;
+function openModal(w){
+  currentWord = w;
+  const modal = document.getElementById('modal');
+  modal.dataset.level = w.level;
+  document.getElementById('mLevel').textContent = `${w.level} · ${DATA.categories.find(c=>c.id===w.category)?.name || ''}`;
+  document.getElementById('mKanji').innerHTML = renderFurigana(w.kanji);
+  document.getElementById('mRomaji').textContent = w.romaji;
+  document.getElementById('mEnglish').textContent = w.english;
+  document.getElementById('mPos').textContent = w.pos || '';
+  const learnBtn = document.getElementById('mLearnBtn');
+  learnBtn.textContent = learned.has(w.id) ? '✓ Learned' : 'Mark as learned';
+  learnBtn.className = 'btn btn-ghost' + (learned.has(w.id) ? ' learned' : '');
+
+  const exWrap = document.getElementById('mExampleWrap');
+  if(w.example){
+    exWrap.style.display = 'block';
+    document.getElementById('mExJp').innerHTML = renderFurigana(w.example.jp);
+    document.getElementById('mExRomaji').textContent = w.example.romaji;
+    document.getElementById('mExEn').textContent = w.example.en;
+  } else {
+    exWrap.style.display = 'none';
+  }
+  document.getElementById('overlay').classList.add('show');
+}
+
+function closeModal(){
+  document.getElementById('overlay').classList.remove('show');
+  currentWord = null;
+}
+
+document.getElementById('mPlayBtn').addEventListener('click', () => {
+  if(!currentWord) return;
+  speak(plainKana(currentWord.kanji, currentWord.kana));
+});
+document.getElementById('mLearnBtn').addEventListener('click', () => {
+  if(!currentWord) return;
+  toggleLearned(currentWord.id);
+  const learnBtn = document.getElementById('mLearnBtn');
+  learnBtn.textContent = learned.has(currentWord.id) ? '✓ Learned' : 'Mark as learned';
+  learnBtn.className = 'btn btn-ghost' + (learned.has(currentWord.id) ? ' learned' : '');
+  buildLevelNav();
+  render();
+});
+
+init();
+</script>
+</body>
+</html>
